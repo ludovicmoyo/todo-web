@@ -1,0 +1,14 @@
+# docker-compose pour le frontend React (servi par Nginx).
+# VITE_API_URL est un argument de BUILD : le modifier nécessite une reconstruction
+# (docker compose build / up --build).
+services:
+  web:
+    build:
+      context: .
+      args:
+        # Repli sur l'API locale si la variable n'est pas définie dans .env.
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:3000}
+    restart: unless-stopped
+    ports:
+      # hôte:conteneur — l'interface est exposée sur http://localhost:${WEB_PORT}.
+      - '${WEB_PORT:-8080}:80'
